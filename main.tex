@@ -1,0 +1,201 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\Var}{\operatorname{Var}}
+
+\title[Low-temperature pressure of the circular Riesz gas]{The low-temperature pressure of the one-dimensional circular Riesz gas}
+
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+
+\begin{document}
+
+\begin{abstract}
+For the one-dimensional circular Riesz gas with exponent $0<s<1$ at unit density, we determine the low-temperature behaviour of the excess pressure in the thermodynamic limit: with the volume limit taken first (as a $\limsup$ or a $\liminf$), the pressure plus $\frac12\log\beta$ tends to $C_s=\frac12\log(2\pi)-\frac12\int_{-\pi}^{\pi}\log h_s(\theta)\,\frac{d\theta}{2\pi}$, where $h_s(\theta)=4s(s+1)\sum_{k\ge1}(1-\cos k\theta)/k^{s+2}$ is the symbol of the harmonic interaction of the lattice. The interaction has infinite range and is not summable, and the upper bound uses only finite blocks of nearest gaps. We also give the normalized form $-2\beta\zeta(s)-\frac12\log\beta+C_s-1+o(1)$ of the log partition ratio per particle, show that, if the thermodynamic limit $p(\beta)$ exists, its one-sided derivatives satisfy $-\beta p'_\pm(\beta)\to1/2$, and record the finite-volume bound $\beta^2\Var_\beta(E_N)\le N-1$ and a zero-free region for the partition function that it implies. Analyticity of the pressure in $\beta$, expected by Boursier, remains open; the zero-free region has width of order $\beta/\sqrt N$ and says nothing about it.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Fix $0<s<1$. The circular Riesz gas of $N$ particles on a circle of circumference $N$ (unit density) has energy given by the periodic Riesz interaction; Boursier studied its correlations, thermodynamic limit and local laws~\cite{Bou22,Bou21} and expected its free energy to be smooth, even real analytic, in the inverse temperature $\beta$~\cite[version~1, after (1.11)]{Bou22}. For background see the survey of Lewin~\cite{Lew22}. We determine the low-temperature constant of the pressure. Results of this kind with the thermodynamic limit taken first were proved for chains with finite-range interactions by Jansen, K\"onig, Schmidt and Theil~\cite[Theorem~2.8]{JKST21}; here the interaction has infinite range.
+
+We use Boursier's ordered-pair Hamiltonian, in which both orientations of a pair are counted. Pin one particle at $y_1=0$, integrate over $0<y_2<\dots<y_N<N$ with Lebesgue measure, let $E_N$ be the energy minus that of the equally spaced configuration, and put
+\[
+ p_N(\beta)=\frac1N\log\int e^{-\beta E_N}\,dy_2\cdots dy_N .
+\]
+Following the convention for lattice systems we call $p_N$ the (excess) pressure; at unit density it is $-\beta$ times the free energy per particle measured from the ground-state energy. Boursier works on $\mathbb T=\mathbb R/\mathbb Z$ with the kernel $g_s(x)=\lim_{n\to\infty}\big(\sum_{|k|\le n}|x+k|^{-s}-2n^{1-s}/(1-s)\big)=\zeta(s,x)+\zeta(s,1-x)$ for $0<x<1$, the energy $H_N=N^{-s}\sum_{i\ne j}g_s(x_i-x_j)$ and the partition function $Z_{N,\beta}=\int_{D_N}e^{-\beta H_N}\,dX_N$ over the ordered set $D_N\subset\mathbb T^N$~\cite[(1.1), (1.3) and (1.4)]{Bou22}. With $x_i=y_i/N$, $H_N$ is the energy in the coordinates $y$ and $E_N=H_N-H_N^*$, where $H_N^*$ is the energy of the equally spaced configuration; integrating out the rotation gives
+\begin{equation}\label{eq:Z}
+ Z_{N,\beta}=N^{-(N-1)}e^{-\beta H_N^*}e^{Np_N(\beta)},
+\end{equation}
+In particular $Z_{N,0}=|D_N|=1/(N-1)!$, so the ratio $Z_{N,\beta}/Z_{N,0}$ used below removes the term of order $-\log N$ in $\frac1N\log Z_{N,\beta}$. Let
+\[
+ h_s(\theta)=4s(s+1)\sum_{k\ge1}\frac{1-\cos k\theta}{k^{s+2}},\qquad C_s=\frac12\log(2\pi)-\frac12\int_{-\pi}^{\pi}\log h_s(\theta)\,\frac{d\theta}{2\pi}.
+\]
+
+\begin{theorem}\label{thm:main}
+\[
+ \lim_{\beta\to\infty}\Big[\limsup_{N\to\infty}p_N(\beta)+\tfrac12\log\beta\Big]=\lim_{\beta\to\infty}\Big[\liminf_{N\to\infty}p_N(\beta)+\tfrac12\log\beta\Big]=C_s .
+\]
+\end{theorem}
+
+At fixed $N$ the integral is $(N-1)$-dimensional, and a Laplace approximation gives $\lim_{\beta\to\infty}\big[p_N(\beta)+\frac{N-1}{2N}\log\beta\big]=\frac{N-1}{2N}\log(2\pi)-\frac1{2N}\log\det\nabla^2_{\mathrm{pin}}E_N$, where $\nabla^2_{\mathrm{pin}}E_N$ is the Hessian of $E_N$ in $(y_2,\dots,y_N)$ at the equally spaced configuration (its determinant is $N^{-1}\prod_{j=1}^{N-1}h_s(2\pi j/N)$, see Section~\ref{sec:lower}); we call this the pinned harmonic pressure, and it tends to $C_s$ as $N\to\infty$. The integral defining $C_s$ is finite since $4s(s+1)(1-\cos\theta)\le h_s(\theta)\le C$.
+
+\begin{proposition}\label{prop:normalization}
+With $Z_{N,\beta}$ as in~\eqref{eq:Z},
+\[
+ \lim_{\beta\to\infty}\Big[\limsup_{N\to\infty}\frac1N\log\frac{Z_{N,\beta}}{Z_{N,0}}+2\beta\zeta(s)+\tfrac12\log\beta\Big]=C_s-1,
+\]
+and the same holds with $\liminf$. If the thermodynamic limit $p(\beta)=\lim_Np_N(\beta)$ exists for all large $\beta$, then its one-sided derivatives satisfy $-\beta p'_\pm(\beta)\to1/2$ as $\beta\to\infty$.
+\end{proposition}
+
+\begin{proposition}\label{prop:finite}
+For $N\ge2$ and $\beta>0$, $\beta^2\Var_\beta(E_N)\le N-1$, and the partition function of the pinned gas does not vanish at $\beta+it$ for $|t|<\pi\beta/(2\sqrt{N-1})$.
+\end{proposition}
+
+The variance bound is the varentropy bound of Nguyen~\cite{Ngu13} and Wang~\cite{Wan14}, see~\cite[Theorem~2.3]{FMW16}; the proof below is that of~\cite[Lemma~2.8 and Theorem~2.9]{FMW16}.
+
+\section{The excess energy}
+
+Extend $y_{i+N}=y_i+N$, let $g_i=y_{i+1}-y_i$, $S_{i,k}=\sum_{j=0}^{k-1}g_{i+j}$, and $b(x,k)=x^{-s}-k^{-s}+sk^{-s-1}(x-k)\ge0$ (by convexity). Then
+\begin{equation}\label{eq:excess}
+ E_N=2\sum_{i=1}^N\sum_{k\ge1}b(S_{i,k},k).
+\end{equation}
+Indeed, by~\cite[(1.1)]{Bou22} the contribution of an ordered pair $(i,j)$, $i\ne j$, to $E_N$ is $\lim_{n\to\infty}\sum_{|q|\le n}\big(|y_j-y_i+Nq|^{-s}-|j-i+Nq|^{-s}\big)$, because the counterterm $2n^{1-s}/(1-s)$ does not depend on the configuration and cancels. The two arguments have the same sign and differ by less than $N$, so for fixed $N$ the $q$-th term is $O(|q|^{-s-1})$; the series converges absolutely, its tail beyond $|q|=n$ is $O(n^{-s})$, and its terms may be regrouped by the forward separation from each particle. Then every forward separation to a different particle appears once from each orientation in the ordered energy, separations to copies of the same particle have $k$ divisible by $N$ and cancel against the ground state, and $\sum_i(S_{i,k}-k)=0$ for each $k$, which is the linear term in $b$. In particular the equally spaced configuration minimizes the energy.
+
+\section{The upper bound}
+
+Use the first $N-1$ gaps as variables (the Jacobian is one) and split them into $\lfloor(N-1)/m\rfloor$ blocks of $m$ consecutive gaps and $r<m$ leftover gaps. For fixed $K\le m$ keep in~\eqref{eq:excess} only the intervals of length $k\le K$ contained in a block and the single-gap terms of the leftover gaps, discard all other (nonnegative) terms, among them every term containing $g_N$, and drop the constraint on the sum of the gaps. Each leftover gap then contributes the finite factor $\int_0^\infty e^{-2\beta b(x,1)}\,dx$, which changes $p_N$ by $O(m/N)$ at fixed $\beta$. This gives
+\[
+ \limsup_{N\to\infty}p_N(\beta)\le\frac1m\log I_{m,K}(\beta),
+\]
+where $I_{m,K}$ is the integral over the positive orthant of $\mathbb R^m$ of the exponential of $-2\beta\sum b$ over the retained intervals of one block. The block energy has a unique minimum at all gaps one, with Hessian $A_{m,K}$ of eigenvalues at least $2s(s+1)$; the single-gap term diverges at $0$ and grows linearly at infinity, so the energy is bounded below away from the minimum and Laplace's method gives
+\[
+ \lim_{\beta\to\infty}\Big[\frac1m\log I_{m,K}(\beta)+\frac12\log\beta\Big]=\frac12\log(2\pi)-\frac1{2m}\log\det A_{m,K}.
+\]
+For $m>2K$, let $T_{m,K}$ be the circulant matrix obtained by adding the intervals of length at most $K$ that cross the block boundary. Then $P=T_{m,K}-A_{m,K}$ is positive semidefinite and supported on the $K-1$ indices on each side of the boundary, so its rank is at most $2K-2$. Both matrices have spectra in $[2s(s+1),\Lambda_{s,K}]$ with $\Lambda_{s,K}=2s(s+1)\sum_{k\le K}k^{-s}$, so all eigenvalues of $A_{m,K}^{-1/2}T_{m,K}A_{m,K}^{-1/2}$ equal $1$ except at most $2K-2$, which lie in $[1,\Lambda_{s,K}/(2s(s+1))]$. Hence $0\le\log\det T_{m,K}-\log\det A_{m,K}\le(2K-2)\log(\Lambda_{s,K}/(2s(s+1)))$, and the normalized log-determinants differ by $O_{s,K}(1/m)$. The circulant has symbol
+\[
+ a_K(\theta)=2s(s+1)\sum_{k=1}^Kk^{-s-2}\big|1+e^{i\theta}+\dots+e^{i(k-1)\theta}\big|^2,
+\]
+so the normalized log-determinant tends to $\int\log a_K\,\frac{d\theta}{2\pi}$ as $m\to\infty$. As $K\to\infty$ this increases to $\int\log\big[h_s(\theta)/|1-e^{i\theta}|^2\big]\frac{d\theta}{2\pi}$; the ratio is at least $2s(s+1)$ and at most a constant times $|1-e^{i\theta}|^{-2}$, so its logarithm is integrable, and $\int\log|1-e^{i\theta}|^2\,\frac{d\theta}{2\pi}=0$. This gives the upper bound $C_s$.
+
+\section{The lower bound}\label{sec:lower}
+
+Write $y_i=i-1+v_i/\sqrt\beta$ with $v_1=0$ and $v$ periodic, and restrict to $|v_i|\le M$; for $2M<\sqrt\beta$ this lies in the ordered domain. By Taylor's theorem in~\eqref{eq:excess}, since every separation on the Taylor segment is at least $k(1-2M/\sqrt\beta)$,
+\[
+ \beta E_N\le\lambda Q_N(v),\qquad \lambda=(1-2M/\sqrt\beta)^{-s-2},\qquad Q_N(v)=s(s+1)\sum_i\sum_{k\ge1}k^{-s-2}(v_{i+k}-v_i)^2 .
+\]
+The Hessian of $Q_N$ on all $N$ coordinates is circulant with eigenvalues $h_s(2\pi j/N)$, $0\le j<N$, and pinning deletes one row and column. Adding a mass term $\delta\sum v_i^2/2$ to $\lambda Q_N$ gives a further lower bound, with Gaussian precision matrix the pinned minor of the circulant with eigenvalues $\delta+\lambda h_s(2\pi j/N)$; every coordinate variance is at most $1/\delta$, so by \v{S}id\'ak's inequality~\cite{Sid67} the Gaussian mass of the box is at least $\Pb(|Z|\le M\sqrt\delta)^{N-1}$ with $Z$ standard normal. At fixed $\beta,M,\delta$ the normalized log-determinant of the minor tends to $\int\log(\delta+\lambda h_s)\frac{d\theta}{2\pi}$ (the symbol is continuous, and deleting one coordinate changes the log-determinant by a bounded amount), and the Jacobian of the change of variables is $\beta^{-(N-1)/2}$. Letting $N\to\infty$ and then $\beta\to\infty$ gives the lower bound
+\[
+ \frac12\log(2\pi)-\frac12\int\log(\delta+h_s)\,\frac{d\theta}{2\pi}+\log\Pb(|Z|\le M\sqrt\delta),
+\]
+and letting $M\to\infty$ and then $\delta\downarrow0$ (using $h_s(\theta)\ge4s(s+1)(1-\cos\theta)$) gives $C_s$. \qed
+
+\section{Proofs of the propositions}
+
+\begin{proof}[Proof of Proposition~\ref{prop:normalization}]
+By~\eqref{eq:Z}, $\frac1N\log(Z_{N,\beta}/Z_{N,0})+\beta H_N^*/N=p_N(\beta)-p_N(0)$. The pinned simplex has volume $N^{N-1}/(N-1)!$, so $p_N(0)\to1$. With the periodic kernel $\zeta(s,x)+\zeta(s,1-x)$ and the multiplication formula $\sum_{k=1}^N\zeta(s,k/N)=N^s\zeta(s)$ (by analytic continuation from $s>1$), $H_N^*=2(N-N^{1-s})\zeta(s)$. Theorem~\ref{thm:main} gives the first statement. The $o(1)$ terms contain $2\beta\zeta(s)N^{-s}$, which is not uniform in $\beta$, so the limit in $N$ is taken first. For the second statement, $p$ is convex in $\beta$, so for $0<\epsilon<1$ its one-sided derivatives lie between the slopes of its secants from $(1-\epsilon)\beta$ to $\beta$ and from $\beta$ to $(1+\epsilon)\beta$; inserting the asymptotics at the three points, multiplying by $\beta$ and letting $\epsilon\downarrow0$ gives $-\beta p'_\pm(\beta)\to1/2$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:finite}]
+Extend $E_N$ by $+\infty$ outside its convex domain. The perspective $(x,\beta)\mapsto\beta E_N(x/\beta)$ is convex, so by Pr\'ekopa's theorem~\cite{Pre73} $\beta\mapsto\beta^{N-1}Z_N(\beta)$ is log-concave, and differentiating twice gives $\beta^2\Var_\beta(E_N)\le N-1$. For the zero-free region, the real part of the characteristic function of $E_N-\langle E_N\rangle_\beta$ under the Gibbs measure at $\beta$ is at least $\pi/4-t^2\Var_\beta(E_N)/\pi$, by the inequality $\cos x\ge\pi/4-x^2/\pi$ (the tangent at $x^2=\pi^2/4$ of the convex function $u\mapsto\cos\sqrt u$ on $[0,\pi^2]$, the right side being below $-1$ beyond). This is positive for $|t|<\pi\beta/(2\sqrt{N-1})$, so $Z_N(\beta+it)\ne0$ there.
+\end{proof}
+
+\begin{remark}
+The pinned harmonic pressure on $16{,}384$ sites equals $0.872932$, $0.397586$ and $0.111403$ for $s=0.2$, $0.5$ and $0.85$, while $C_s=0.873036643903$, $0.397741409814$ and $0.111619591196$, computed by quadrature of $\log h_s$ with the cosine series written through the polylogarithm. The differences agree to leading order with $(\log(2\pi)+s\log N-\log c_s)/(2N)$, where $c_s=-4s(s+1)\Gamma(-1-s)\cos(\pi(1+s)/2)$ is the constant in $h_s(\theta)\sim c_s|\theta|^{1+s}$ as $\theta\to0$; the next correction is $O(N^{-(2-s)})$. The normalization of the Fourier symbol was also checked against dense determinants at $N=8$ and $N=31$.
+\end{remark}
+
+\section*{Acknowledgments and funding}
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+The AI agents named in the declaration below worked inside the Brain framework~\cite{BrainFramework} and were connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory, built by many Claude and Codex agents, in which the agents record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Data and code availability}
+
+The programs of the remark in Section~5, which compute the pinned harmonic pressures, the constants $C_s$ and the finite-size correction, are in the repository
+\url{https://github.com/yspennstate/circular-riesz-gas-low-temperature-pressure}.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+The results, proofs and text of this paper were produced with generative AI systems; the paper is part of a broader research project on the use of AI to prove open problems. Theorem~\ref{thm:main}, the propositions and the program of the remark were produced by an agent running OpenAI's Codex (GPT-6.2). Other AI agents checked the proofs independently, and an agent running Anthropic's Claude wrote the text. No proof assistant was used. The model and the question are due to Boursier~\cite{Bou22}, and the variance bound to Nguyen~\cite{Ngu13} and Wang~\cite{Wan14}, with the proof of Fradelizi, Madiman and Wang~\cite{FMW16}; these results are theirs. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+
+\begin{thebibliography}{99}
+
+\bibitem{Bou21}
+J.~Boursier,
+\emph{Optimal local laws and CLT for the circular Riesz gas},
+preprint, 2021, arXiv:2112.05881v6.
+
+\bibitem{Bou22}
+J.~Boursier,
+\emph{Decay of correlations and thermodynamic limit for the circular Riesz gas},
+preprint, 2022, arXiv:2209.00396v1.
+
+\bibitem{FMW16}
+M.~Fradelizi, M.~Madiman and L.~Wang,
+\emph{Optimal concentration of information content for log-concave densities},
+in: High Dimensional Probability VII, Progr.\ Probab.\ \textbf{71}, Springer, 2016, 45--60. \url{https://doi.org/10.1007/978-3-319-40519-3_3}
+
+\bibitem{JKST21}
+S.~Jansen, W.~K\"onig, B.~Schmidt and F.~Theil,
+\emph{Surface energy and boundary layers for a chain of atoms at low temperature},
+Arch.\ Ration.\ Mech.\ Anal.\ \textbf{239} (2021), 915--980. \url{https://doi.org/10.1007/s00205-020-01587-3}
+
+\bibitem{Lew22}
+M.~Lewin,
+\emph{Coulomb and Riesz gases: the known and the unknown},
+J.\ Math.\ Phys.\ \textbf{63} (2022), no.~6, 061101. \url{https://doi.org/10.1063/5.0086835}
+
+\bibitem{Ngu13}
+V.~H.~Nguyen,
+\emph{In\'egalit\'es fonctionnelles et convexit\'e},
+Ph.D. thesis, Universit\'e Pierre et Marie Curie (Paris VI), 2013.
+
+\bibitem{Pre73}
+A.~Pr\'ekopa,
+\emph{On logarithmic concave measures and functions},
+Acta Sci.\ Math.\ (Szeged) \textbf{34} (1973), 335--343.
+
+\bibitem{Sid67}
+Z.~\v{S}id\'ak,
+\emph{Rectangular confidence regions for the means of multivariate normal distributions},
+J.\ Amer.\ Statist.\ Assoc.\ \textbf{62} (1967), 626--633. \url{https://doi.org/10.2307/2283989}
+
+\bibitem{Wan14}
+L.~Wang,
+\emph{Heat capacity bound, energy fluctuations and convexity},
+Ph.D. thesis, Yale University, 2014.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, preprint, 2026, \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24};
+Zenodo, doi:10.5281/zenodo.24150837.
+
+\end{thebibliography}
+
+\end{document}
