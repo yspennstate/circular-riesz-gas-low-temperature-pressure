@@ -119,6 +119,13 @@ Extend $E_N$ by $+\infty$ outside its convex domain. The perspective $(x,\beta)\
 The pinned harmonic pressure on $16{,}384$ sites equals $0.872932$, $0.397586$ and $0.111403$ for $s=0.2$, $0.5$ and $0.85$, while $C_s=0.873036643903$, $0.397741409814$ and $0.111619591196$, computed by quadrature of $\log h_s$ with the cosine series written through the polylogarithm. The differences agree to leading order with $(\log(2\pi)+s\log N-\log c_s)/(2N)$, where $c_s=-4s(s+1)\Gamma(-1-s)\cos(\pi(1+s)/2)$ is the constant in $h_s(\theta)\sim c_s|\theta|^{1+s}$ as $\theta\to0$; the next correction is $O(N^{-(2-s)})$. The normalization of the Fourier symbol was also checked against dense determinants at $N=8$ and $N=31$.
 \end{remark}
 
+\section*{Open problems}
+\begin{enumerate}
+\item Is $\beta\mapsto p(\beta)$ real analytic, at least for large $\beta$, as Boursier expects~\cite[version~1, after (1.11)]{Bou22}? Proposition~\ref{prop:finite} gives a zero-free strip of width $\pi\beta/(2\sqrt{N-1})$, which closes as $N\to\infty$. A zero-free neighbourhood of $(\beta_0,\infty)$ of width independent of $N$ would give analyticity there, by Vitali's theorem and the bound $|Z_N(\beta+it)|\le Z_N(\beta)$.
+\item Is $p(\beta)+\tfrac12\log\beta-C_s=O(1/\beta)$, as at fixed $N$? The upper bound takes $\beta\to\infty$ at fixed block length $m$ and range $K$ before $m,K\to\infty$, and the lower bound takes $\beta\to\infty$ before $M\to\infty$ and $\delta\downarrow0$, so no rate in $\beta$ comes out.
+\item For fixed $\beta$, is $p_N(\beta)-p(\beta)=O(\log N/N)$? The remark in Section~5 finds the correction $(\log(2\pi)+s\log N-\log c_s)/(2N)$ for the pinned harmonic pressure; the convergence of $p_N(\beta)$ itself comes from a subadditivity argument without a rate.
+\end{enumerate}
+
 \section*{Acknowledgments and funding}
 
 The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
